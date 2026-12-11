@@ -1,0 +1,12 @@
+# Replace <your_index> and <endpoint_name> with verified values.
+
+index=<your_index> host="<endpoint_name>"
+| sort - _time
+| table _time host source sourcetype _raw
+
+index=<your_index> host="<endpoint_name>"
+| stats count by source sourcetype
+| sort - count
+
+index=<your_index> host="<endpoint_name>"
+| timechart span=1h count
